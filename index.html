@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dr Pepper — 23 flavors. One legendary taste. Discover our iconic blend, explore flavors, find retailers, and join the Pepper community.">
+<meta name="keywords" content="Dr Pepper, soda, flavors, 23 flavors, cherry, zero sugar, beverages">
+<meta property="og:title" content="Dr Pepper — 23 Flavors. One Legendary Taste.">
+<meta property="og:description" content="Since 1885. The original blend of 23 flavors that stands apart from all others.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Dr Pepper | 23 Flavors. One Legendary Taste.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#7A0026;
+    --burgundy:#5A001D;
+    --deep:#3A000F;
+    --white:#FFFFFF;
+    --silver:#C0C0C0;
+    --gold:#D4A853;
+    --off-white:#F9F5F0;
+    --text-dark:#1A0008;
+    --text-mid:#6B0020;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:#fff;color:#1A0008;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .3s,backdrop-filter .3s;padding:0 2rem}
+  nav.scrolled{background:rgba(58,0,15,.95);backdrop-filter:blur(12px)}
+  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.02em}
+  .nav-logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+  .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--deep)!important;padding:.5rem 1.25rem;border-radius:2rem;font-weight:600!important;transition:background .2s,transform .2s!important}
+  .nav-cta:hover{background:#E5B85C;transform:scale(1.04)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.5rem}
+  .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+  .mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(58,0,15,.97);padding:2rem;z-index:999}
+  .mobile-menu.open{display:flex;flex-direction:column;gap:1.25rem}
+  .mobile-menu a{color:#fff;text-decoration:none;font-size:1.1rem;font-weight:500;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(155deg,var(--deep) 0%,var(--burgundy) 50%,var(--maroon) 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+  .hero-canvas{position:absolute;inset:0;pointer-events:none}
+  .hero-content{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+  .hero-text{color:#fff}
+  .hero-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+  .hero-headline{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.05;margin-bottom:1.5rem}
+  .hero-headline em{font-style:normal;color:var(--gold)}
+  .hero-sub{font-size:1.1rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:2.5rem;max-width:420px}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--deep);padding:.875rem 2rem;border-radius:3rem;font-weight:700;text-decoration:none;font-size:.9375rem;transition:all .25s;display:inline-block;border:none;cursor:pointer}
+  .btn-primary:hover{background:#E5B85C;transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,168,83,.35)}
+  .btn-secondary{background:transparent;color:#fff;padding:.875rem 2rem;border-radius:3rem;font-weight:600;text-decoration:none;font-size:.9375rem;transition:all .25s;display:inline-block;border:2px solid rgba(255,255,255,.4)}
+  .btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px)}
+  .hero-visual{display:flex;justify-content:center;align-items:center;position:relative}
+  .hero-can{width:280px;height:460px;position:relative;z-index:1}
+  .hero-can-body{width:200px;height:360px;background:linear-gradient(135deg,var(--maroon) 0%,#B0003A 40%,var(--maroon) 70%,var(--burgundy) 100%);border-radius:50px/60px;position:absolute;left:40px;top:50px;box-shadow:inset -20px 0 40px rgba(0,0,0,.3),inset 8px 0 20px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.5)}
+  .hero-can-top{width:160px;height:40px;background:linear-gradient(180deg,#ccc 0%,#999 100%);border-radius:50%;position:absolute;left:60px;top:30px}
+  .hero-can-bottom{width:160px;height:40px;background:linear-gradient(180deg,#999 0%,#777 100%);border-radius:50%;position:absolute;left:60px;bottom:30px}
+  .hero-can-label{position:absolute;left:55px;top:100px;width:170px;text-align:center;color:#fff}
+  .hero-can-label .logo-text{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;display:block;line-height:1}
+  .hero-can-label .logo-sub{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+  .hero-can-stripe{position:absolute;left:40px;width:200px;height:4px;border-radius:2px}
+  .hero-can-stripe.s1{top:165px;background:rgba(255,255,255,.2)}
+  .hero-can-stripe.s2{top:175px;background:rgba(255,255,255,.1)}
+  .hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
+  .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-arrow{width:24px;height:24px;border-right:2px solid rgba(255,255,255,.3);border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg);animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(4px)}}
+
+  /* SECTIONS */
+  section{padding:7rem 2rem}
+  .section-inner{max-width:1200px;margin:0 auto}
+  .section-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);margin-bottom:.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;color:var(--deep);margin-bottom:1.25rem}
+  .section-lead{font-size:1.1rem;color:#555;line-height:1.7;max-width:560px;margin-bottom:3rem}
+
+  /* HIGHLIGHTS */
+  .highlights{background:var(--off-white)}
+  .highlights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+  .highlight-card{background:#fff;border-radius:20px;padding:2.5rem;border:1px solid rgba(122,0,38,.08);transition:transform .3s,box-shadow .3s;cursor:default}
+  .highlight-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(122,0,38,.12)}
+  .highlight-icon{width:56px;height:56px;background:var(--maroon);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1.5rem;color:#fff}
+  .highlight-card h3{font-family:'Playfair Display',serif;font-size:1.375rem;font-weight:700;color:var(--deep);margin-bottom:.75rem}
+  .highlight-card p{color:#666;line-height:1.7;font-size:.9375rem}
+
+  /* PRODUCTS */
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+  .product-card{border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(122,0,38,.1);cursor:pointer;transition:all .3s}
+  .product-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(122,0,38,.15)}
+  .product-card:hover .product-img-wrap{background:linear-gradient(135deg,var(--burgundy),var(--maroon))}
+  .product-img-wrap{height:200px;background:linear-gradient(135deg,var(--maroon),#B0003A);display:flex;align-items:center;justify-content:center;transition:background .3s;position:relative}
+  .product-can-mini{width:70px;height:110px;border-radius:20px/24px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .product-info{padding:1.5rem}
+  .product-info h3{font-family:'Playfair Display',serif;font-size:1.125rem;font-weight:700;color:var(--deep);margin-bottom:.375rem}
+  .product-info p{font-size:.8125rem;color:#777;line-height:1.6}
+  .product-tag{display:inline-block;background:rgba(122,0,38,.08);color:var(--maroon);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .75rem;border-radius:2rem;margin-top:.75rem}
+
+  /* CAMPAIGN BANNER */
+  .campaign{background:linear-gradient(135deg,var(--deep) 0%,var(--burgundy) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .campaign::before{content:'';position:absolute;top:-50%;left:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(212,168,83,.12) 0%,transparent 70%);pointer-events:none}
+  .campaign::after{content:'';position:absolute;bottom:-50%;right:-10%;width:50%;height:200%;background:radial-gradient(ellipse,rgba(212,168,83,.08) 0%,transparent 70%);pointer-events:none}
+  .campaign .section-inner{position:relative;z-index:1}
+  .campaign-badge{display:inline-block;background:var(--gold);color:var(--deep);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem}
+  .campaign .section-title{color:#fff;max-width:700px;margin-left:auto;margin-right:auto}
+  .campaign .section-lead{color:rgba(255,255,255,.7);margin:0 auto 2.5rem}
+  .campaign-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--off-white)}
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;margin-bottom:4rem;text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--maroon);line-height:1}
+  .stat-label{font-size:.875rem;color:#666;margin-top:.375rem;font-weight:500}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .testimonial-card{background:#fff;border-radius:20px;padding:2rem;border:1px solid rgba(122,0,38,.08)}
+  .testimonial-stars{color:var(--gold);font-size:1rem;margin-bottom:1rem}
+  .testimonial-card blockquote{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--deep);line-height:1.7;margin-bottom:1rem;font-style:italic}
+  .testimonial-author{font-size:.8125rem;font-weight:600;color:#888}
+
+  /* NEWSLETTER */
+  .newsletter{background:var(--maroon);color:#fff;text-align:center}
+  .newsletter .section-title{color:#fff}
+  .newsletter-form{display:flex;gap:.75rem;max-width:560px;margin:0 auto;flex-wrap:wrap}
+  .newsletter-form input{flex:1;min-width:200px;padding:.9rem 1.25rem;border-radius:3rem;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Inter',sans-serif;font-size:.9375rem;outline:none;transition:border-color .2s}
+  .newsletter-form input::placeholder{color:rgba(255,255,255,.5)}
+  .newsletter-form input:focus{border-color:var(--gold)}
+  .newsletter-form button{background:var(--gold);color:var(--deep);padding:.9rem 1.75rem;border-radius:3rem;font-weight:700;font-family:'Inter',sans-serif;font-size:.9375rem;border:none;cursor:pointer;transition:all .25s;white-space:nowrap}
+  .newsletter-form button:hover{background:#E5B85C;transform:scale(1.04)}
+  .newsletter-note{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:1rem}
+
+  /* STORE LOCATOR */
+  .locator-map{background:linear-gradient(135deg,#e8e0d8,#d5cec6);border-radius:24px;height:320px;display:flex;align-items:center;justify-content:center;margin-top:3rem;position:relative;overflow:hidden}
+  .locator-map::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23999' opacity='.3'/%3E%3C/svg%3E") repeat}
+  .map-pin{width:48px;height:48px;background:var(--maroon);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(122,0,38,.4)}
+  .map-pin::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;display:block}
+  .map-search{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap}
+  .map-search input{flex:1;min-width:220px;padding:.875rem 1.25rem;border-radius:3rem;border:2px solid rgba(122,0,38,.15);font-family:'Inter',sans-serif;font-size:.9375rem;outline:none;transition:border-color .2s}
+  .map-search input:focus{border-color:var(--maroon)}
+  .map-search button{background:var(--maroon);color:#fff;padding:.875rem 1.75rem;border-radius:3rem;font-weight:600;font-family:'Inter',sans-serif;font-size:.9375rem;border:none;cursor:pointer;transition:background .2s}
+  .map-search button:hover{background:var(--burgundy)}
+
+  /* FOOTER */
+  footer{background:var(--deep);color:rgba(255,255,255,.7);padding:5rem 2rem 2rem}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:3rem;margin-bottom:4rem}
+  .footer-brand .logo{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;color:#fff;margin-bottom:1rem;display:block}
+  .footer-brand .logo span{color:var(--gold)}
+  .footer-brand p{font-size:.875rem;line-height:1.7;max-width:280px}
+  .footer-col h4{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:.625rem}
+  .footer-col ul a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.875rem;transition:color .2s}
+  .footer-col ul a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:1rem}
+  .footer-bottom p{font-size:.8125rem}
+  .footer-social{display:flex;gap:1rem}
+  .social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;font-size:.875rem;transition:all .2s}
+  .social-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(26,0,8,.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px)}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+  .modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;border:none;background:rgba(122,0,38,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--maroon);z-index:1}
+  .modal-header{height:240px;background:linear-gradient(135deg,var(--burgundy),var(--maroon));border-radius:24px 24px 0 0;display:flex;align-items:center;justify-content:center}
+  .modal-can{width:90px;height:140px;background:linear-gradient(135deg,var(--maroon),#C0003E,var(--burgundy));border-radius:26px/32px;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative}
+  .modal-can-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+  .modal-can-text strong{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900}
+  .modal-can-text small{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+  .modal-body{padding:2rem}
+  .modal-body h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--deep);margin-bottom:.5rem}
+  .modal-body .modal-tagline{color:#888;font-size:.9375rem;margin-bottom:1.5rem}
+  .modal-section-title{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin:.75rem 0 .5rem}
+  .modal-body p{color:#555;line-height:1.7;font-size:.9375rem}
+  .nutrition-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #f0f0f0;font-size:.875rem}
+  .nutrition-row:last-child{border-bottom:none}
+  .nutrition-label{color:#666}
+  .nutrition-val{font-weight:600;color:var(--deep)}
+
+  /* POPUP */
+  .popup-overlay{position:fixed;inset:0;background:rgba(26,0,8,.7);z-index:3000;display:none;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px)}
+  .popup-overlay.open{display:flex}
+  .popup{background:var(--deep);color:#fff;border-radius:24px;max-width:440px;width:100%;padding:3rem 2.5rem;text-align:center;position:relative}
+  .popup-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;color:rgba(255,255,255,.5);font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+  .popup-close:hover{color:#fff;border-color:#fff}
+  .popup h2{font-family:'Playfair Display',serif;font-size:1.875rem;font-weight:900;color:#fff;margin-bottom:.75rem}
+  .popup p{color:rgba(255,255,255,.7);margin-bottom:2rem;line-height:1.6}
+  .popup input{width:100%;padding:.9rem 1.25rem;border-radius:3rem;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-family:'Inter',sans-serif;font-size:.9375rem;outline:none;margin-bottom:.875rem;transition:border-color .2s}
+  .popup input:focus{border-color:var(--gold)}
+  .popup input::placeholder{color:rgba(255,255,255,.4)}
+  .popup .btn-primary{width:100%;text-align:center}
+  .popup-dismiss{display:block;margin-top:1rem;color:rgba(255,255,255,.4);font-size:.8125rem;cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif}
+  .popup-dismiss:hover{color:rgba(255,255,255,.7)}
+
+  /* PAGE SECTIONS */
+  .page-hero{min-height:400px;background:linear-gradient(135deg,var(--deep),var(--burgundy));color:#fff;display:flex;align-items:center;padding-top:72px}
+  .page-hero-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;text-align:center}
+  .page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:#fff;margin-bottom:1rem}
+  .page-hero p{font-size:1.1rem;color:rgba(255,255,255,.7);max-width:560px;margin:0 auto}
+
+  /* ABOUT PAGE */
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--maroon),var(--gold))}
+  .timeline-item{position:relative;padding-bottom:3rem;padding-left:1.5rem}
+  .timeline-dot{position:absolute;left:-2.25rem;top:.25rem;width:16px;height:16px;border-radius:50%;background:var(--maroon);border:3px solid var(--gold)}
+  .timeline-year{font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+  .timeline-item h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--deep);margin-bottom:.5rem}
+  .timeline-item p{color:#666;line-height:1.7;font-size:.9375rem}
+
+  /* FLAVOR QUIZ */
+  .quiz-container{max-width:640px;margin:0 auto}
+  .quiz-question{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);margin-bottom:2rem}
+  .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .quiz-option{padding:1.25rem 1.5rem;border:2px solid rgba(122,0,38,.15);border-radius:16px;cursor:pointer;transition:all .2s;background:#fff;text-align:left;font-family:'Inter',sans-serif;font-size:.9375rem;color:var(--deep);font-weight:500}
+  .quiz-option:hover{border-color:var(--maroon);background:rgba(122,0,38,.04)}
+  .quiz-option.selected{border-color:var(--maroon);background:var(--maroon);color:#fff}
+  .quiz-progress{display:flex;gap:.5rem;margin-bottom:2rem}
+  .quiz-dot{height:6px;border-radius:3px;background:rgba(122,0,38,.15);flex:1;transition:background .3s}
+  .quiz-dot.done{background:var(--maroon)}
+  .quiz-result{text-align:center;display:none}
+  .quiz-result.show{display:block}
+  .quiz-result h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep);margin-bottom:.75rem}
+  .quiz-result p{color:#666;line-height:1.7;margin-bottom:2rem}
+  .quiz-result .result-badge{display:inline-block;background:var(--maroon);color:#fff;padding:.5rem 1.5rem;border-radius:3rem;font-weight:700;margin-bottom:1.5rem}
+
+  /* RECIPE CARDS */
+  .recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .recipe-card{border-radius:20px;border:1px solid rgba(122,0,38,.1);overflow:hidden;transition:all .3s}
+  .recipe-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(122,0,38,.12)}
+  .recipe-img{height:160px;background:linear-gradient(135deg,var(--maroon),#C0003E);display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .recipe-body{padding:1.5rem}
+  .recipe-body h3{font-family:'Playfair Display',serif;font-size:1.125rem;color:var(--deep);margin-bottom:.5rem;font-weight:700}
+  .recipe-body p{font-size:.875rem;color:#777;line-height:1.6;margin-bottom:1rem}
+  .recipe-meta{display:flex;gap:1rem;font-size:.75rem;color:#999}
+  .recipe-meta span{display:flex;align-items:center;gap:.25rem}
+
+  /* CONTACT */
+  .contact-form{max-width:640px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:.875rem;font-weight:600;color:var(--deep);margin-bottom:.5rem}
+  .form-group input,.form-group textarea,.form-group select{width:100%;padding:.875rem 1.125rem;border:2px solid rgba(122,0,38,.12);border-radius:12px;font-family:'Inter',sans-serif;font-size:.9375rem;color:var(--deep);outline:none;transition:border-color .2s;background:#fff}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--maroon)}
+  .form-group textarea{min-height:140px;resize:vertical}
+  .faq-item{border-bottom:1px solid rgba(122,0,38,.1);padding:1.25rem 0}
+  .faq-q{font-weight:600;color:var(--deep);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.9375rem}
+  .faq-a{color:#666;line-height:1.7;font-size:.9375rem;margin-top:.75rem;display:none}
+  .faq-item.open .faq-a{display:block}
+  .faq-item.open .faq-arrow{transform:rotate(180deg)}
+  .faq-arrow{transition:transform .25s;font-size:1.1rem;color:var(--maroon)}
+
+  /* PAGE TABS */
+  .page-tabs{background:#fff;border-bottom:2px solid rgba(122,0,38,.08);position:sticky;top:72px;z-index:500}
+  .tabs-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;gap:0;overflow-x:auto}
+  .tab-btn{padding:1.125rem 1.5rem;font-size:.875rem;font-weight:600;color:#888;cursor:pointer;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;font-family:'Inter',sans-serif;transition:color .2s,border-color .2s}
+  .tab-btn:hover{color:var(--maroon)}
+  .tab-btn.active{color:var(--maroon);border-bottom-color:var(--maroon)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* BLOG */
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .blog-card{border-radius:20px;border:1px solid rgba(122,0,38,.1);overflow:hidden;transition:all .3s}
+  .blog-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(122,0,38,.12)}
+  .blog-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+  .blog-body{padding:1.5rem}
+  .blog-cat{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);margin-bottom:.5rem}
+  .blog-body h3{font-family:'Playfair Display',serif;font-size:1.125rem;color:var(--deep);margin-bottom:.5rem;font-weight:700;line-height:1.3}
+  .blog-body p{font-size:.8125rem;color:#777;line-height:1.6;margin-bottom:.875rem}
+  .blog-meta{font-size:.75rem;color:#aaa}
+
+  /* VALUES */
+  .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+  .value-card{padding:2rem;text-align:center}
+  .value-icon{font-size:2.5rem;margin-bottom:1rem}
+  .value-card h3{font-family:'Playfair Display',serif;font-size:1.125rem;color:var(--deep);margin-bottom:.5rem;font-weight:700}
+  .value-card p{font-size:.875rem;color:#777;line-height:1.6}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero-content{grid-template-columns:1fr;gap:2rem;text-align:center}
+    .hero-text .section-lead,.hero-sub{margin-left:auto;margin-right:auto}
+    .hero-actions{justify-content:center}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .form-row{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .hero-visual{display:none}
+    .footer-grid{grid-template-columns:1fr}
+    .quiz-options{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column;text-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" aria-label="Dr Pepper Home">Dr <span>Pepper</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about">Heritage</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#flavors">Flavor Explorer</a></li>
+      <li><a href="#campaigns">Campaigns</a></li>
+      <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#blog">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#locator" class="nav-cta">Find a Store</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger-btn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">Heritage</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#flavors" onclick="closeMobile()">Flavor Explorer</a>
+  <a href="#campaigns" onclick="closeMobile()">Campaigns</a>
+  <a href="#recipes" onclick="closeMobile()">Recipes</a>
+  <a href="#blog" onclick="closeMobile()">News</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#locator" onclick="closeMobile()">Find a Store</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home" aria-label="Hero">
+  <canvas class="hero-canvas" id="bubble-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Est. 1885 · Waco, Texas</p>
+      <h1 class="hero-headline">23 Flavors.<br>One <em>Legendary</em><br>Taste.</h1>
+      <p class="hero-sub">Since 1885, the original blend that stands apart. A complexity no single word can capture — only a sip can tell the story.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Explore Flavors</a>
+        <a href="#locator" class="btn-secondary">Find Near You</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-can" role="img" aria-label="Dr Pepper can">
+        <div class="hero-ring" style="width:420px;height:420px;top:-80px;left:-110px;animation:spin 30s linear infinite"></div>
+        <div class="hero-ring" style="width:300px;height:300px;top:-20px;left:-50px;animation:spin 20s linear infinite reverse"></div>
+        <div class="hero-can-top"></div>
+        <div class="hero-can-body">
+          <div class="hero-can-label">
+            <span class="logo-text">Dr<br>Pepper</span>
+            <span class="logo-sub">Original</span>
+          </div>
+          <div class="hero-can-stripe s1"></div>
+          <div class="hero-can-stripe s2"></div>
+        </div>
+        <div class="hero-can-bottom"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- BRAND HIGHLIGHTS -->
+<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">What makes us different</p>
+      <h2 class="section-title" id="highlights-title">A Blend Like No Other</h2>
+      <p class="section-lead">Three truths behind the can that became a cultural icon.</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card reveal">
+        <div class="highlight-icon" aria-hidden="true">✦</div>
+        <h3>23 Secret Flavors</h3>
+        <p>The proprietary blend remains one of the great mysteries of the beverage world. Not cola. Not root beer. Something entirely its own — 23 notes in perfect harmony.</p>
+      </div>
+      <div class="highlight-card reveal" style="transition-delay:.12s">
+        <div class="highlight-icon" aria-hidden="true">◈</div>
+        <h3>139 Years of Heritage</h3>
+        <p>Born in a Waco, Texas drug store in 1885, Dr Pepper predates Coca-Cola. It's not just a drink — it's a piece of American history, still made with the same spirit.</p>
+      </div>
+      <div class="highlight-card reveal" style="transition-delay:.24s">
+        <div class="highlight-icon" aria-hidden="true">❖</div>
+        <h3>Iconic Refreshment</h3>
+        <p>That first sip: cool, complex, unmistakable. The flavor that inspired generations of loyal fans to call themselves Peppers — part community, part obsession.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" aria-labelledby="products-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">The Lineup</p>
+      <h2 class="section-title" id="products-title">Find Your Flavor</h2>
+      <p class="section-lead">From the classic original to bold new expressions — there's a Dr Pepper for every taste.</p>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN BANNER -->
+<section class="campaign" id="campaigns" aria-labelledby="campaigns-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="campaign-badge">Limited Time</span>
+      <h2 class="section-title" id="campaigns-title">Sip & Win: The Legends Sweepstakes</h2>
+      <p class="section-lead" style="color:rgba(255,255,255,.7)">Find specially marked cans. Enter codes online. Win prizes from Dr Pepper experiences to a once-in-a-lifetime weekend in Waco.</p>
+      <div class="campaign-actions">
+        <a href="#" class="btn-primary">Enter Now</a>
+        <a href="#" class="btn-secondary">See Rules</a>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.8rem;color:rgba(255,255,255,.35)">No purchase necessary. Open to US residents 18+. Ends 12/31/2026. See official rules for details.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVOR EXPLORER -->
+<section id="flavors" style="background:var(--off-white)" aria-labelledby="flavor-title">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">Flavor Explorer</p>
+      <h2 class="section-title" id="flavor-title">Which Pepper Are You?</h2>
+      <p class="section-lead" style="margin:0 auto 3rem">Answer five questions and discover your perfect Dr Pepper match.</p>
+    </div>
+    <div class="quiz-container reveal">
+      <div class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" id="quiz-progress"></div>
+      <p class="quiz-question" id="quiz-question" aria-live="polite"></p>
+      <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+      <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:flex-end" id="quiz-nav">
+        <button class="btn-secondary" id="quiz-prev" onclick="quizPrev()" style="display:none">Back</button>
+        <button class="btn-primary" id="quiz-next" onclick="quizNext()">Next →</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-badge" id="result-badge"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-desc"></p>
+        <a href="#products" class="btn-primary" style="display:inline-block">Shop This Flavor</a>
+        <button onclick="resetQuiz()" class="btn-secondary" style="display:inline-block;margin-left:1rem">Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE LOCATOR -->
+<section id="locator" aria-labelledby="locator-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Find It Near You</p>
+      <h2 class="section-title" id="locator-title">Dr Pepper Is Everywhere</h2>
+      <p class="section-lead">From corner stores to big box retail — find the nearest place to grab your favorite flavor.</p>
+    </div>
+    <div class="reveal">
+      <div class="map-search">
+        <input type="text" placeholder="Enter ZIP code or city name" aria-label="Location search" id="location-search">
+        <button onclick="searchLocation()" aria-label="Search for stores">Search Stores</button>
+      </div>
+      <div class="locator-map" role="img" aria-label="Store locator map preview">
+        <div class="map-pin" aria-hidden="true"></div>
+      </div>
+      <p style="margin-top:1rem;font-size:.875rem;color:#999;text-align:center">Available at Walmart, Target, Kroger, Walgreens, 7-Eleven, and thousands more locations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" aria-labelledby="testimonials-title">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">The Pepper Community</p>
+      <h2 class="section-title" id="testimonials-title">Millions of True Believers</h2>
+    </div>
+    <div class="stats-row reveal">
+      <div><div class="stat-num" data-target="139">0</div><div class="stat-label">Years of Heritage</div></div>
+      <div><div class="stat-num" data-target="23">0</div><div class="stat-label">Secret Flavors</div></div>
+      <div><div class="stat-num" data-target="50">0</div><div class="stat-label" style="white-space:nowrap">Million+ Fans</div></div>
+      <div><div class="stat-num" data-target="12">0</div><div class="stat-label">Flavor Varieties</div></div>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <blockquote>"I genuinely cannot explain what makes it taste like this — and I've been drinking it for 30 years. That mystery is the whole point."</blockquote>
+        <p class="testimonial-author">Marcus T. · Dallas, TX</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <blockquote>"The Strawberries & Cream is my new obsession. They somehow made my favorite drink even better, and I didn't think that was possible."</blockquote>
+        <p class="testimonial-author">Priya K. · Nashville, TN</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+        <blockquote>"Zero Sugar Dr Pepper hits exactly the same. Same complexity, same depth. I've stopped feeling like I'm compromising."</blockquote>
+        <p class="testimonial-author">James R. · Austin, TX</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" aria-labelledby="recipes-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Recipes & Mixes</p>
+      <h2 class="section-title" id="recipes-title">Beyond the Can</h2>
+      <p class="section-lead">Discover surprising ways to enjoy Dr Pepper — from cocktails to cookouts.</p>
+    </div>
+    <div class="recipe-grid reveal" id="recipe-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:var(--off-white)" aria-labelledby="blog-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">News & Stories</p>
+      <h2 class="section-title" id="blog-title">What's Happening</h2>
+      <p class="section-lead">Product launches, cultural moments, and stories from the Pepper world.</p>
+    </div>
+    <div class="blog-grid reveal" id="blog-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="section-inner reveal" style="text-align:center">
+    <p class="section-eyebrow" style="color:var(--gold)">Stay in the Know</p>
+    <h2 class="section-title" id="newsletter-title" style="color:#fff">Never Miss New Flavors.</h2>
+    <p style="color:rgba(255,255,255,.7);margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto">Join the Pepper Community for exclusive drops, campaigns, recipes, and behind-the-scenes stories.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)" novalidate aria-label="Newsletter signup">
+      <input type="text" placeholder="Your name" aria-label="Full name" required id="nl-name">
+      <input type="email" placeholder="Your email" aria-label="Email address" required id="nl-email">
+      <button type="submit">Join the Community</button>
+    </form>
+    <p class="newsletter-note">No spam — ever. Unsubscribe any time. See our <a href="#" style="color:rgba(255,255,255,.5)">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title" id="about-title">Born in a Drug Store,<br>Built into a Legend</h2>
+      <p class="section-lead">Charles Alderton mixed a new flavor in Morrison's Old Corner Drug Store. What he created in 1885 changed American taste forever.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start" class="reveal">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-year">1885</div>
+          <h3>The Original</h3>
+          <p>Charles Alderton creates the unique 23-flavor blend at Morrison's Old Corner Drug Store in Waco, Texas. Wade Morrison names it "Dr Pepper."</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-year">1904</div>
+          <h3>World Debut</h3>
+          <p>Dr Pepper is introduced to 20 million people at the Louisiana Purchase Exposition in St. Louis — the same World's Fair that introduced hot dogs and ice cream cones.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-year">1950s</div>
+          <h3>National Expansion</h3>
+          <p>Distribution expands coast to coast. The distinctive taste finds fans from Texas diners to New York delis. The Pepper faithful grows by millions.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-year">2024</div>
+          <h3>Still Evolving</h3>
+          <p>New expressions — Strawberries & Cream, Zero Sugar, limited seasonal editions — carry the 23-flavor legacy into new territory without ever losing the original soul.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);margin-bottom:1.5rem;font-weight:700">Our Values</h3>
+        <div class="values-grid" style="grid-template-columns:1fr 1fr">
+          <div class="value-card" style="padding:1.5rem 0">
+            <div class="value-icon" aria-hidden="true">⬡</div>
+            <h3>Quality</h3>
+            <p>Every can holds the same commitment to flavor that Charles Alderton put into the very first batch.</p>
+          </div>
+          <div class="value-card" style="padding:1.5rem 0">
+            <div class="value-icon" aria-hidden="true">◎</div>
+            <h3>Innovation</h3>
+            <p>We honor tradition by breaking it — introducing new expressions without diluting the original soul.</p>
+          </div>
+          <div class="value-card" style="padding:1.5rem 0">
+            <div class="value-icon" aria-hidden="true">◐</div>
+            <h3>Community</h3>
+            <p>The Pepper faithful aren't customers. They're co-owners of something bigger than a beverage.</p>
+          </div>
+          <div class="value-card" style="padding:1.5rem 0">
+            <div class="value-icon" aria-hidden="true">◆</div>
+            <h3>Sustainability</h3>
+            <p>Working toward 100% recyclable packaging and responsible sourcing across our supply chain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--off-white)" aria-labelledby="contact-title">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title" id="contact-title">We'd Love to Hear From You</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem" class="reveal">
+      <div>
+        <form class="contact-form" onsubmit="submitContact(event)" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" placeholder="you@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-topic">Topic</label>
+            <select id="contact-topic">
+              <option>Product feedback</option>
+              <option>Campaign inquiry</option>
+              <option>Press & media</option>
+              <option>Partnership</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-msg">Message</label>
+            <textarea id="contact-msg" placeholder="Tell us what's on your mind..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <div id="contact-success" style="display:none;margin-top:1.5rem;padding:1.25rem;background:#fff;border-radius:12px;border-left:4px solid var(--maroon)">
+          <p style="font-weight:600;color:var(--deep)">Message sent!</p>
+          <p style="color:#666;font-size:.875rem">We typically respond within 2 business days.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.375rem;color:var(--deep);margin-bottom:2rem;font-weight:700">Frequently Asked Questions</h3>
+        <div id="faq-list">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Dr <span>Pepper</span></span>
+        <p>The original blend of 23 flavors since 1885. Proudly made for those who refuse to settle for ordinary.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Dr Pepper Original</a></li>
+          <li><a href="#products">Zero Sugar</a></li>
+          <li><a href="#products">Cherry</a></li>
+          <li><a href="#products">Strawberries & Cream</a></li>
+          <li><a href="#products">Cream Soda</a></li>
+          <li><a href="#products">Limited Editions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#campaigns">Campaigns</a></li>
+          <li><a href="#blog">News</a></li>
+          <li><a href="#flavors">Flavor Explorer</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#locator">Store Locator</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dr Pepper / Seven Up, Inc. All rights reserved. Dr Pepper is a registered trademark.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Dr Pepper on Instagram">In</a>
+        <a href="#" class="social-btn" aria-label="Dr Pepper on X/Twitter">𝕏</a>
+        <a href="#" class="social-btn" aria-label="Dr Pepper on Facebook">Fb</a>
+        <a href="#" class="social-btn" aria-label="Dr Pepper on TikTok">Tk</a>
+        <a href="#" class="social-btn" aria-label="Dr Pepper on YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Close product details">✕</button>
+    <div class="modal-header">
+      <div class="modal-can" role="img" aria-label="Product can illustration">
+        <div class="modal-can-text">
+          <strong>Dr</strong>
+          <small>Pepper</small>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-product-name"></h2>
+      <p class="modal-tagline" id="modal-tagline"></p>
+      <p class="modal-section-title">About This Flavor</p>
+      <p id="modal-desc"></p>
+      <p class="modal-section-title">Nutrition Highlights (12 fl oz)</p>
+      <div id="modal-nutrition"></div>
+      <p class="modal-section-title">Availability</p>
+      <p id="modal-availability" style="color:#666;font-size:.9rem"></p>
+      <a href="#locator" class="btn-primary" style="margin-top:1.5rem;display:inline-block" onclick="closeProductModal()">Find This Flavor</a>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT INTENT POPUP -->
+<div class="popup-overlay" id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="popup-headline">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()" aria-label="Close offer">✕</button>
+    <p style="font-size:2rem;margin-bottom:.5rem" aria-hidden="true">🎁</p>
+    <h2 id="popup-headline">Before You Go</h2>
+    <p>Join the Pepper Community and get early access to limited edition drops, exclusive promotions, and Waco stories.</p>
+    <input type="email" placeholder="Your email address" aria-label="Email for exclusive access" id="popup-email">
+    <button class="btn-primary" onclick="claimOffer()">Claim Exclusive Access</button>
+    <button class="popup-dismiss" onclick="closePopup()">No thanks, I'll stick to ordinary</button>
+  </div>
+</div>
+
+<script>
+// DATA
+const products=[
+  {id:1,name:"Dr Pepper Original",tagline:"The legend. The mystery. The one.",desc:"The original 23-flavor blend, unchanged since 1885. A flavor so distinctive it created its own category — and has never been successfully replicated.",tag:"Classic",cal:150,sugar:"39g",caffeine:"41mg",avail:"Available everywhere in cans, bottles, and fountain."},
+  {id:2,name:"Dr Pepper Zero Sugar",tagline:"All 23 flavors. Zero compromise.",desc:"The full complexity of the original formula with zero sugar and zero calories. Same mysterious depth, same unmistakable finish — sweetened with aspartame and acesulfame K.",tag:"Zero Sugar",cal:0,sugar:"0g",caffeine:"41mg",avail:"Available in cans and 2L bottles nationwide."},
+  {id:3,name:"Dr Pepper Cherry",tagline:"Bold cherry meets legendary blend.",desc:"The original 23 flavors amplified with a bold, natural-tasting cherry note. Richer than it sounds — the cherry doesn't sweeten so much as it deepens.",tag:"Cherry",cal:160,sugar:"42g",caffeine:"41mg",avail:"Available in 12pk cans, 20oz bottles, and 2L."},
+  {id:4,name:"Strawberries & Cream",tagline:"The newest legend.",desc:"Launched in 2023, this unexpected pairing of 23 original flavors with a ripe strawberry and smooth cream finish became an instant fan favorite. The kind of flavor you can't stop thinking about.",tag:"New",cal:160,sugar:"42g",caffeine:"41mg",avail:"Limited availability — select retailers nationwide."},
+  {id:5,name:"Dr Pepper Cream Soda",tagline:"Velvet smooth. Deeply complex.",desc:"A velvety cream soda character woven through all 23 flavors. Smoother on the palate, with a long, lingering finish. Exactly what you'd expect from a brand that doesn't do anything ordinary.",tag:"Cream Soda",cal:170,sugar:"44g",caffeine:"41mg",avail:"Available in cans and 2L bottles."},
+  {id:6,name:"Dr Pepper Cherry Zero",tagline:"Cherry depth. Zero sugar.",desc:"Everything that made Dr Pepper Cherry a fan favorite, with zero sugar and zero calories. Bold, complex, and guilt-free.",tag:"Zero Sugar",cal:0,sugar:"0g",caffeine:"41mg",avail:"Available in 12pk cans nationwide."}
+];
+
+const recipes=[
+  {emoji:"🍹",name:"The Waco Mule",desc:"Dr Pepper Original, ginger beer, fresh lime juice, and a sprig of mint. Shaken, not stirred. Poured over crushed ice.",time:"5 min",diff:"Easy"},
+  {emoji:"🥩",name:"Dr Pepper BBQ Ribs",desc:"Slow-braised pork ribs in a Dr Pepper and chipotle reduction. The 23 flavors do something remarkable to a braise — caramel, spice, complexity all in one.",time:"4 hrs",diff:"Medium"},
+  {emoji:"🍦",name:"Cherry Float",desc:"Dr Pepper Cherry over premium vanilla bean ice cream. Two scoops. Extra cold. This is what summer tastes like.",time:"3 min",diff:"Easy"},
+  {emoji:"🍰",name:"DP Chocolate Cake",desc:"Rich chocolate sour cream cake with a Dr Pepper reduction glaze. The bubbles in the batter make it the lightest, most complex chocolate cake you've ever had.",time:"1 hr",diff:"Medium"},
+  {emoji:"🫖",name:"Strawberry Cream Spritz",desc:"Strawberries & Cream Dr Pepper with fresh basil, a squeeze of lemon, and elderflower syrup. Non-alcoholic and impossibly elegant.",time:"5 min",diff:"Easy"},
+  {emoji:"🌶️",name:"Spicy Pepper Wings",desc:"Chicken wings marinated in Dr Pepper Original and habanero, then oven-glazed. The sweetness tames the heat. The heat makes you reach for another.",time:"2 hrs",diff:"Medium"}
+];
+
+const blogPosts=[
+  {cat:"New Products",emoji:"🍓",title:"Strawberries & Cream Just Got a Limited Winter Edition",date:"June 12, 2026",excerpt:"The flavor that took 2023 by storm returns in a limited, richer winter formulation. Here's what's different and where to find it."},
+  {cat:"Brand Story",emoji:"📜",title:"The 23 Flavors: What We Know (And What We'll Never Tell)",date:"May 28, 2026",excerpt:"Over the decades, dozens of food scientists have tried to reverse-engineer the formula. Here's the fascinating story of the world's most studied taste."},
+  {cat:"Events",emoji:"🎸",title:"Dr Pepper Joins the Summer Music Festival Circuit",date:"May 15, 2026",excerpt:"Eight festivals, twelve cities, and a custom Dr Pepper activation experience unlike anything we've built before. Here's the full tour schedule."},
+  {cat:"Lifestyle",emoji:"🏡",title:"5 Unexpected Recipes That Changed How We Think About Soda",date:"April 30, 2026",excerpt:"A barbecue pitmaster in Austin, a pastry chef in Nashville, and a cocktail bartender in NYC all discovered the same thing: Dr Pepper is a culinary secret weapon."},
+  {cat:"Community",emoji:"❤️",title:"The Dr Pepper Museum in Waco Is Expanding",date:"April 12, 2026",excerpt:"After a record year for visitors, the museum is adding an entire wing dedicated to 1940s–1970s memorabilia and an interactive flavor lab."},
+  {cat:"Product News",emoji:"⚡",title:"Zero Sugar Line Adds Two New Permanent Flavors",date:"March 28, 2026",excerpt:"Following strong consumer demand, Dr Pepper Zero Sugar Cherry and Zero Sugar Cream Soda are joining the permanent lineup starting July 2026."}
+];
+
+const faqData=[
+  {q:"What are the 23 flavors in Dr Pepper?",a:"The exact formula is a proprietary secret, and that's part of what makes Dr Pepper, Dr Pepper. What we can tell you is that the blend combines fruit, spice, and botanical notes in a way that no other beverage has ever replicated."},
+  {q:"Is Dr Pepper a type of cola?",a:"No. Dr Pepper is its own category — a unique flavored beverage with a distinctive taste profile. It predates Coca-Cola and was never designed to be a cola. It simply is what it is."},
+  {q:"Where can I buy limited edition flavors?",a:"Limited editions vary by region and retail partner. Use our Store Locator to find the nearest location carrying the specific variety you're looking for."},
+  {q:"Does Dr Pepper Zero Sugar taste the same?",a:"Very close! The Zero Sugar formula was developed specifically to preserve the full 23-flavor complexity. Most blind testers can't tell the difference on first sip."},
+  {q:"Can I use Dr Pepper in cooking?",a:"Absolutely — and many chefs do. The complex flavor profile makes it excellent in marinades, braises, glazes, and baking. Check our Recipes section for inspiration."}
+];
+
+const quizQuestions=[
+  {q:"Your ideal Saturday afternoon:",options:["Classic movie marathon","Outdoor adventure","Trying a new restaurant","Reading something great"]},
+  {q:"Your drink of choice at a party:",options:["Something classic and reliable","Something bold and different","Whatever's most refreshing","Something sweet and fun"]},
+  {q:"How do you take your dessert?",options:["Rich and indulgent","Fruity and light","Creamy and smooth","Simple and classic"]},
+  {q:"Your personality in one word:",options:["Timeless","Adventurous","Chill","Curious"]},
+  {q:"What matters most in a drink?",options:["Authentic flavor","Complexity","Refreshment","Low calories"]}
+];
+
+const quizResults=[
+  {label:"Dr Pepper Original",desc:"You're a classic. You don't need trends to validate you. The original 23-flavor blend — unchanged, unmatched — is exactly your speed."},
+  {label:"Strawberries & Cream",desc:"You're bold enough to be surprising. You take the classic and give it something new, unexpected, and impossible to forget."},
+  {label:"Dr Pepper Cream Soda",desc:"You appreciate the finer things. Smooth, layered, nuanced — you like your experiences the same way: complex with a long finish."},
+  {label:"Dr Pepper Zero Sugar",desc:"You make smart calls without sacrificing what matters. Zero Sugar, full complexity, full confidence."}
+];
+
+let quizStep=0, quizAnswers=[];
+
+// RENDER PRODUCTS
+function renderProducts(){
+  const grid=document.getElementById('products-grid');
+  grid.innerHTML=products.map(p=>`
+    <div class="product-card" role="button" tabindex="0" onclick="openModal(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' ')openModal(${p.id})" aria-label="View ${p.name} details">
+      <div class="product-img-wrap">
+        <div class="product-can-mini" style="background:linear-gradient(135deg,${p.id%2?'#7A0026':'#5A001D'},${p.id%3?'#C0003E':'#8B0030'},${p.id%2?'#5A001D':'#3A000F'})">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
+            <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900">Dr</span>
+            <span style="font-size:.5rem;letter-spacing:.08em;text-transform:uppercase">Pepper</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <span class="product-tag">${p.tag}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// MODAL
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('modal-product-name').textContent=p.name;
+  document.getElementById('modal-tagline').textContent=p.tagline;
+  document.getElementById('modal-desc').textContent=p.desc;
+  document.getElementById('modal-availability').textContent=p.avail;
+  document.getElementById('modal-nutrition').innerHTML=`
+    <div class="nutrition-row"><span class="nutrition-label">Calories</span><span class="nutrition-val">${p.cal}</span></div>
+    <div class="nutrition-row"><span class="nutrition-label">Total Sugar</span><span class="nutrition-val">${p.sugar}</span></div>
+    <div class="nutrition-row"><span class="nutrition-label">Caffeine</span><span class="nutrition-val">${p.caffeine}</span></div>
+    <div class="nutrition-row"><span class="nutrition-label">Serving Size</span><span class="nutrition-val">12 fl oz</span></div>
+  `;
+  const modal=document.getElementById('product-modal');
+  modal.classList.add('open');
+  modal.querySelector('.modal').focus?.();
+  document.body.style.overflow='hidden';
+}
+function closeProductModal(){
+  document.getElementById('product-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModal(e){if(e.target===e.currentTarget)closeProductModal();}
+
+// QUIZ
+function renderQuiz(){
+  const progress=document.getElementById('quiz-progress');
+  progress.setAttribute('aria-valuenow',quizStep);
+  progress.innerHTML=quizQuestions.map((_,i)=>`<div class="quiz-dot ${i<quizStep?'done':''}"></div>`).join('');
+  
+  if(quizStep>=quizQuestions.length){
+    showResult();return;
+  }
+  const q=quizQuestions[quizStep];
+  document.getElementById('quiz-question').textContent=q.q;
+  document.getElementById('quiz-options').innerHTML=q.options.map((o,i)=>`
+    <button class="quiz-option ${quizAnswers[quizStep]===i?'selected':''}" onclick="selectQuizOption(${i})" aria-pressed="${quizAnswers[quizStep]===i}">${o}</button>
+  `).join('');
+  document.getElementById('quiz-nav').style.display='flex';
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-prev').style.display=quizStep>0?'inline-block':'none';
+  document.getElementById('quiz-next').textContent=quizStep===quizQuestions.length-1?'See My Flavor →':'Next →';
+}
+function selectQuizOption(i){
+  quizAnswers[quizStep]=i;
+  renderQuiz();
+}
+function quizNext(){
+  if(quizAnswers[quizStep]===undefined)return;
+  quizStep++;
+  renderQuiz();
+}
+function quizPrev(){quizStep=Math.max(0,quizStep-1);renderQuiz();}
+function showResult(){
+  const resultIdx=Math.floor(quizAnswers.reduce((a,b)=>a+b,0)/quizAnswers.length)%quizResults.length;
+  const r=quizResults[resultIdx];
+  document.getElementById('result-badge').textContent='Your Match';
+  document.getElementById('result-title').textContent=r.label;
+  document.getElementById('result-desc').textContent=r.desc;
+  document.getElementById('quiz-result').classList.add('show');
+  document.getElementById('quiz-nav').style.display='none';
+  document.getElementById('quiz-options').innerHTML='';
+  document.getElementById('quiz-question').textContent='Your perfect Dr Pepper is...';
+}
+function resetQuiz(){
+  quizStep=0;quizAnswers=[];renderQuiz();
+  document.getElementById('quiz-nav').style.display='flex';
+}
+renderQuiz();
+
+// RECIPES
+function renderRecipes(){
+  document.getElementById('recipe-grid').innerHTML=recipes.map(r=>`
+    <div class="recipe-card">
+      <div class="recipe-img" aria-hidden="true">${r.emoji}</div>
+      <div class="recipe-body">
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <div class="recipe-meta">
+          <span>⏱ ${r.time}</span>
+          <span>◎ ${r.diff}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderRecipes();
+
+// BLOG
+function renderBlog(){
+  const colors=['#7A0026','#5A001D','#B0003A','#3A000F','#8B0030','#C0003E'];
+  document.getElementById('blog-grid').innerHTML=blogPosts.map((b,i)=>`
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,${colors[i%colors.length]},${colors[(i+2)%colors.length]})" aria-hidden="true">${b.emoji}</div>
+      <div class="blog-body">
+        <p class="blog-cat">${b.cat}</p>
+        <h3>${b.title}</h3>
+        <p>${b.excerpt}</p>
+        <p class="blog-meta">${b.date}</p>
+      </div>
+    </div>
+  `).join('');
+}
+renderBlog();
+
+// FAQ
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=faqData.map((f,i)=>`
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleFAQ(${i})" aria-expanded="false" id="faq-q-${i}">
+        ${f.q}
+        <span class="faq-arrow" aria-hidden="true">▾</span>
+      </div>
+      <div class="faq-a" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}">${f.a}</div>
+    </div>
+  `).join('');
+}
+function toggleFAQ(i){
+  const item=document.getElementById(`faq-${i}`);
+  const btn=document.getElementById(`faq-q-${i}`);
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el=>{el.classList.remove('open');el.querySelector('.faq-q')?.setAttribute('aria-expanded','false')});
+  if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+}
+renderFAQ();
+
+// COUNTERS
+function animateCounters(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+    const target=parseInt(el.dataset.target);
+    let current=0;
+    const step=target/60;
+    const timer=setInterval(()=>{
+      current=Math.min(current+step,target);
+      el.textContent=Math.round(current)+(target>=50?'M+':target>=100?'':'');
+      if(current>=target)clearInterval(timer);
+    },20);
+  });
+}
+let countersStarted=false;
+
+// SCROLL REVEAL + NAV
+const nav=document.getElementById('main-nav');
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.closest('.testimonials')&&!countersStarted){countersStarted=true;animateCounters();}
+    }
+  });
+},{threshold:.12});
+reveals.forEach(r=>observer.observe(r));
+
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+// MOBILE MENU
+function closeMobile(){
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');
+}
+document.getElementById('hamburger-btn').addEventListener('click',()=>{
+  const menu=document.getElementById('mobile-menu');
+  const isOpen=menu.classList.toggle('open');
+  document.getElementById('hamburger-btn').setAttribute('aria-expanded',isOpen);
+});
+
+// FORMS
+function subscribeNewsletter(e){
+  e.preventDefault();
+  const name=document.getElementById('nl-name').value.trim();
+  const email=document.getElementById('nl-email').value.trim();
+  if(!name||!email){alert('Please fill in both fields.');return;}
+  alert(`Welcome to the community, ${name}! Check ${email} for your confirmation.`);
+  e.target.reset();
+}
+function submitContact(e){
+  e.preventDefault();
+  document.getElementById('contact-success').style.display='block';
+  e.target.style.display='none';
+}
+function searchLocation(){
+  const v=document.getElementById('location-search').value.trim();
+  if(!v){alert('Please enter a ZIP code or city name.');return;}
+  alert(`Searching for Dr Pepper retailers near "${v}"…\n\nIn a production build, this would connect to a real retail API.`);
+}
+function claimOffer(){
+  const email=document.getElementById('popup-email').value.trim();
+  if(!email){alert('Please enter your email.');return;}
+  closePopup();
+  setTimeout(()=>alert('You\'re in! Check your email for exclusive access.'),300);
+}
+function closePopup(){document.getElementById('exit-popup').classList.remove('open');}
+
+// EXIT INTENT
+let popupShown=false;
+let timeoutId=setTimeout(()=>{
+  if(!popupShown){popupShown=true;document.getElementById('exit-popup').classList.add('open');}
+},45000);
+document.addEventListener('mouseleave',e=>{
+  if(e.clientY<=0&&!popupShown){
+    popupShown=true;
+    clearTimeout(timeoutId);
+    document.getElementById('exit-popup').classList.add('open');
+  }
+});
+
+// BUBBLE CANVAS
+const canvas=document.getElementById('bubble-canvas');
+const ctx=canvas.getContext('2d');
+let bubbles=[];
+function initCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  bubbles=Array.from({length:40},()=>({
+    x:Math.random()*canvas.width,
+    y:canvas.height+Math.random()*canvas.height,
+    r:Math.random()*4+1,
+    speed:Math.random()*.6+.2,
+    opacity:Math.random()*.18+.04,
+    drift:(Math.random()-.5)*.4
+  }));
+}
+function drawBubbles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  bubbles.forEach(b=>{
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(212,168,83,${b.opacity})`;
+    ctx.lineWidth=1;
+    ctx.stroke();
+    b.y-=b.speed;
+    b.x+=b.drift;
+    if(b.y<-20){b.y=canvas.height+20;b.x=Math.random()*canvas.width;}
+  });
+  requestAnimationFrame(drawBubbles);
+}
+initCanvas();
+drawBubbles();
+window.addEventListener('resize',initCanvas,{passive:true});
+
+// SPIN ANIMATION
+const style=document.createElement('style');
+style.textContent='@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
+document.head.appendChild(style);
+
+// KEYBOARD ESCAPE FOR MODALS
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeProductModal();
+    closePopup();
+  }
+});
+
+renderProducts();
+</script>
+</body>
+</html>
